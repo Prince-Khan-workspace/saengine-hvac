@@ -12,17 +12,17 @@ from pathlib import Path
 import pytest
 
 from saengine.hvac import energyplus as EP
-from saengine.hvac import tables as T
 from saengine.hvac.compliance import building_wwr, check_envelope_compliance
-from saengine.hvac.constructions import envelope as envelope_choice
 from saengine.hvac.gains import design_conditions, single_room_gains, zone_gains
 from saengine.hvac.geometry import zones as make_zones
 from saengine.hvac.report import hvac_results
 from saengine.library import architecture as arch_lib
 from saengine.library.bim import BuildingModel
 from saengine.library.mep import MepModel
-from saengine.mep.rooms import room_inputs
-from saengine.plumbing.building import Building
+from saengine.services import hvac_tables as T
+from saengine.services.building import Building
+from saengine.services.constructions import envelope as envelope_choice
+from saengine.services.rooms import room_inputs
 
 
 def _box_bim(w_mm: float = 20000.0, d_mm: float = 10000.0, h_mm: float = 3000.0) -> BuildingModel:
