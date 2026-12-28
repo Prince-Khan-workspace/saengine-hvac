@@ -15,8 +15,6 @@ from shapely.geometry import box
 from saengine.hvac import air
 from saengine.hvac import energyplus as EP
 from saengine.hvac import fallback as F
-from saengine.hvac import tables as T
-from saengine.hvac.constructions import envelope as envelope_choice
 from saengine.hvac.gains import ZoneGains, design_conditions
 from saengine.hvac.geometry import Surface, ThermalZone, Window
 from saengine.hvac.report import hvac_results
@@ -24,8 +22,10 @@ from saengine.hvac.routing import auto_route_ducts
 from saengine.library import architecture as arch_lib
 from saengine.library.bim import BuildingModel
 from saengine.library.mep import Duct, MepModel
-from saengine.mep.rooms import room_inputs
-from saengine.mep.routing import BeamLine, RoomGraph, RoomPlace
+from saengine.services import hvac_tables as T
+from saengine.services.constructions import envelope as envelope_choice
+from saengine.services.rooms import room_inputs
+from saengine.services.routing import BeamLine, RoomGraph, RoomPlace
 
 
 def _corridor_arch_and_bim() -> tuple[Any, BuildingModel]:
@@ -160,7 +160,7 @@ def test_energyplus_epjson_has_room_zones_and_heating_setpoint() -> None:
     mep = MepModel.model_validate({"hvac": {"stories": [{"story": "GF", "use": "officeSpace"}]}})
     from saengine.hvac.gains import single_room_gains
     from saengine.hvac.geometry import zones as make_zones
-    from saengine.plumbing.building import Building
+    from saengine.services.building import Building
 
     zoning = make_zones(Building.of(bim), mep.hvac, rooms=rooms, by_room=True, arch=arch)
     assert len(zoning.zones) == 4

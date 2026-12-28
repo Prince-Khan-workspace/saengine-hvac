@@ -1,7 +1,7 @@
 """HVAC duct auto-routing from an AHU/FCU to each room's diffuser through corridors and
-ceiling voids (:class:`saengine.mep.routing.RoomGraph`).
+ceiling voids (:class:`saengine.services.routing.RoomGraph`).
 
-Reuses :class:`~saengine.mep.routing.RoomGraph` (with corridor spine nodes and structural
+Reuses :class:`~saengine.services.routing.RoomGraph` (with corridor spine nodes and structural
 beam-crossing penalties) and sizes the resulting duct tree with
 :func:`saengine.hvac.air.size_duct_network` so the routed segments work directly with
 :func:`saengine.hvac.air.duct_sizes`, :func:`saengine.hvac.openings.duct_openings`, and
@@ -16,8 +16,8 @@ import math
 from typing import Any
 
 from saengine.hvac.air import FRICTION_RATE, INSULATION, size_duct_network
-from saengine.mep.routing import SAME_POINT, RoomGraph, RoomPlace, path_beam_crossings
-from saengine.plumbing.building import Building
+from saengine.services.building import Building
+from saengine.services.routing import SAME_POINT, RoomGraph, RoomPlace, path_beam_crossings
 
 #: Minimum sine of crossing angle below which a duct runs along a beam, not across it.
 MIN_SINE = 0.17
@@ -83,7 +83,7 @@ def _story_beams(bim: Any, story: str) -> list[Any]:
 
 
 def _places_from_story(story_rooms: Any) -> list[RoomPlace]:
-    """Build :class:`RoomPlace` entries from a :class:`~saengine.mep.rooms.StoryRooms`."""
+    """Build :class:`RoomPlace` entries from a :class:`~saengine.services.rooms.StoryRooms`."""
     places: list[RoomPlace] = []
     for room in story_rooms.rooms:
         preferred = bool(getattr(room, "circulation", False) or getattr(room, "kind", None))
@@ -150,9 +150,9 @@ def auto_route_ducts(
     """Auto-route ducts from ``start_point`` (AHU/FCU, mm) to every room diffuser in
     ``room_loads`` on ``story`` through corridors/ceiling voids using :class:`RoomGraph`.
 
-    ``rooms`` may be a :class:`~saengine.mep.rooms.RoomInputs`, a
-    :class:`~saengine.mep.rooms.StoryRooms`, a list of :class:`~saengine.mep.routing.RoomPlace`,
-    or an existing :class:`~saengine.mep.routing.RoomGraph`.
+    ``rooms`` may be a :class:`~saengine.services.rooms.RoomInputs`, a
+    :class:`~saengine.services.rooms.StoryRooms`, a list of :class:`~saengine.services.routing.RoomPlace`,
+    or an existing :class:`~saengine.services.routing.RoomGraph`.
 
     Returns ``{"ducts", "pressure", "totalLength", "beamsCrossed", "ceilingVoid", "notes"}``
     where each item in ``ducts`` is compatible with 07 MEP ``Duct``, ``air.duct_sizes``,
