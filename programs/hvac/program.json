@@ -1,0 +1,89 @@
+{
+	"id": "hvac",
+	"name": "SAEngine HVAC",
+	"version": "0.1.0",
+	"product": {
+		"nameShort": "SAEngine HVAC",
+		"nameLong": "SAEngine HVAC",
+		"applicationName": "saengine-hvac",
+		"dataFolderName": ".saengine-hvac",
+		"sharedDataFolderName": ".saengine-hvac-shared",
+		"serverApplicationName": "saengine-hvac-server",
+		"serverDataFolderName": ".saengine-hvac-server",
+		"tunnelApplicationName": "saengine-hvac-tunnel",
+		"urlProtocol": "saengine-hvac",
+		"win32MutexName": "saengine-hvac",
+		"win32DirName": "SAEngine HVAC",
+		"win32NameVersion": "SAEngine HVAC",
+		"win32RegValueName": "SAEngineHVAC",
+		"win32AppUserModelId": "SAEngine.HVAC",
+		"win32ShellNameShort": "SAEngine HVAC",
+		"win32TunnelServiceMutex": "saengine-hvac-tunnelservice",
+		"win32TunnelMutex": "saengine-hvac-tunnel",
+		"win32x64AppId": "{{07F117B1-1E56-4995-A484-B761E1B649E0}",
+		"win32arm64AppId": "{{AB297BB2-B441-470F-AA78-351AB0063BCF}",
+		"win32x64UserAppId": "{{252C9A1E-B878-4FD7-87D5-C330C55EC18A}",
+		"win32arm64UserAppId": "{{9A01FA99-2380-41EA-8F7D-0CE359EAB5E3}",
+		"darwinBundleIdentifier": "org.saengine.hvac",
+		"linuxDesktopName": "org.saengine.SAEngineHVAC",
+		"linuxIconName": "saengine-hvac",
+		"licenseUrl": "https://github.com/Prince-Khan-workspace/saengine-hvac/blob/main/LICENSE",
+		"serverLicenseUrl": "https://github.com/Prince-Khan-workspace/saengine-hvac/blob/main/LICENSE",
+		"reportIssueUrl": "https://github.com/Prince-Khan-workspace/saengine-hvac/issues/new",
+		"saengineProgram": {
+			"id": "hvac",
+			"name": "SAEngine HVAC",
+			"parts": [],
+			"homePart": "mep",
+			"mayEdit": {
+				"mep": ["hvac", "storyUses", "openings"]
+			}
+		},
+		"saengineUpdate": {
+			"releasesUrl": "https://api.github.com/repos/Prince-Khan-workspace/saengine-hvac/releases?per_page=20",
+			"setupName": "SAEngine-HVAC"
+		},
+		"saengineSetup": {
+			"homeUrl": "https://github.com/Prince-Khan-workspace/saengine-hvac",
+			"fileTypes": false
+		}
+	},
+	"python": {
+		"project": "pyproject.toml",
+		"modules": [
+			"saengine.rpc.server",
+			"saengine.rpc.shared",
+			"saengine.rpc.programs.hvac",
+			"saengine.store.service",
+			"saengine.library.mep",
+			"saengine.hvac.routing",
+			"saengine.environment",
+			"opensees_studio.core",
+			"pydantic",
+			"pygls",
+			"numpy",
+			"shapely",
+			"pyproj",
+			"dulwich",
+			"fluids",
+			"networkx",
+			"sectionproperties",
+			"concreteproperties",
+			"scipy"
+		]
+	},
+	"viewers": [],
+	"extensions": [
+		"configuration-editing",
+		"json",
+		"json-language-features",
+		"markdown-basics",
+		"markdown-language-features",
+		"media-preview",
+		"saengine-language-pack-bn",
+		"search-result",
+		"theme-defaults",
+		"theme-saengine",
+		"theme-seti"
+	]
+}
