@@ -2,9 +2,7 @@
 
 An engineer sets the design conditions, envelope and room or storey uses, and gets cooling and heating loads, airflows, duct sizes and a proposed plant list. The program also finds where ducts cross beams and proposes the openings they need. Loads are simulated with EnergyPlus when it is installed; otherwise a hand estimate is used and labelled as an estimate.
 
-> **Status: template, no code here yet.** The working app is still the single program in
-> [saengine](https://github.com/Prince-Khan-workspace/saengine) (alpha). It is being split into separate programs, and this repository is
-> where this one will live. It moves in stage 7 of the [plan](https://github.com/Prince-Khan-workspace/saengine/blob/f75a99410f8332e6855b68352e86024010f46715/docs/app-split-plan.md).
+> **Status: first export, 0.1.0.** This repository holds the code of SAEngine HVAC: its Python modules, its screens, its tests and its program definition; the history of its files comes from [saengine](https://github.com/Prince-Khan-workspace/saengine), at commit `21c7c1d25128`. Exported files are edited there and arrive here with the next export; this repository's own files are described in [AGENTS.md](AGENTS.md).
 
 ## Tabs
 
