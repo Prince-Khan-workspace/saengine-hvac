@@ -1,0 +1,8 @@
+{
+	"calls": [
+		["mep/hvacLoadsDetailed", {}],
+		["mep/hvacLoadsDetailed", { "useEnergyPlus": true }],
+		["mep/hvacRouteDucts", {}],
+		["mep/hvacRouteDucts", { "applyToMep": true }]
+	]
+}
